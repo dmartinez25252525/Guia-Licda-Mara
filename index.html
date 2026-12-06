@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Pase de Honor & Ruta GPS | Licda. Mara Marroquín · Cinta Negra 2do Dan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#060B19',
+                        navy: {
+                            DEFAULT: '#0F172A',
+                            card: '#111C33',
+                            light: '#1E293B'
+                        },
+                        royal: {
+                            DEFAULT: '#1D4ED8',
+                            bright: '#3B82F6',
+                            glow: '#60A5FA',
+                            deep: '#1E3A8A'
+                        },
+                        crimson: {
+                            DEFAULT: '#DC2626',
+                            bright: '#EF4444',
+                            dark: '#991B1B',
+                            glow: '#F87171'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        lora: ['"Lora"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #060B19;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tech-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .glass-panel {
+            background: rgba(17, 28, 51, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+        }
+
+        .glass-panel-crimson {
+            background: linear-gradient(145deg, rgba(17, 28, 51, 0.9), rgba(127, 29, 29, 0.28));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .title-gradient-blue {
+            background: linear-gradient(135deg, #FFFFFF 0%, #93C5FD 50%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-gradient-red {
+            background: linear-gradient(135deg, #FCA5A5 0%, #EF4444 50%, #DC2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .martial-belt-bar {
+            height: 24px;
+            width: 100%;
+            background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 35%, #991B1B 65%, #7F1D1D 100%);
+            border-top: 2px solid #EF4444;
+            border-bottom: 2px solid #3B82F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(29, 78, 216, 0.35);
+        }
+
+        .belt-knot-strip {
+            height: 100%;
+            width: min(240px, 62vw);
+            background: #09090B;
+            border-left: 2px solid #EF4444;
+            border-right: 2px solid #EF4444;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 18px;
+            gap: 6px;
+        }
+
+        .red-dan-stripe {
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #FCA5A5, #EF4444, #B91C1C);
+            box-shadow: 0 0 10px #EF4444;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            color: #FFFFFF;
+            border-color: #FCA5A5;
+            box-shadow: 0 0 16px rgba(220, 38, 38, 0.45);
+        }
+
+        @media print {
+            body { background: #FFFFFF !important; color: #0F172A !important; }
+            .no-print { display: none !important; }
+            .glass-panel, .glass-panel-crimson { background: #F8FAFC !important; border: 1px solid #CBD5E1 !important; color: #0F172A !important; }
+            .title-gradient-blue, .title-gradient-red { -webkit-text-fill-color: #1E3A8A !important; }
+        }
+    </style>
+</head>
+<body class="tech-grid-bg antialiased selection:bg-crimson selection:text-white">
+
+    <!-- Canvas sutil de nodos conectados -->
+    <canvas id="networkCanvas" class="no-print fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="no-print fixed top-0 left-0 right-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-royal/40">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-crimson-bright animate-pulse shrink-0"></span>
+                <span class="font-mono text-[11px] sm:text-xs font-bold tracking-wider text-blue-300 truncate">
+                    DM45<span class="text-crimson-bright">::</span>2DO_DAN_HONOR_PASS
+                </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <a href="#ubicacion" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-crimson hover:bg-crimson-dark text-white px-3.5 sm:px-4 py-1.5 rounded-full transition shadow-md">
+                    Cómo Llegar (GPS)
+                </a>
+                <a href="#trayectoria" class="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-blue-400 transition px-2 py-1">
+                    Evolución (11)
+                </a>
+                <a href="#contacto" class="hidden md:inline-block text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-crimson-glow transition px-2 py-1">
+                    Recepción
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         1. PORTADA DE HONOR Y ACCESO DIRECTO A WAZE Y GOOGLE MAPS
+    ====================================================================== -->
+    <header class="relative z-10 pt-22 sm:pt-28 pb-12 sm:pb-16 px-3 sm:px-6 overflow-hidden">
+        <div class="absolute top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-royal/25 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-crimson/20 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Emblema SVG Azul Real, Rojo Carmesí y Cinta Negra 2do Dan -->
+            <div class="mx-auto mb-4 w-24 h-20 sm:w-32 sm:h-28 relative flex items-center justify-center">
+                <svg viewBox="0 0 160 130" class="w-full h-full drop-shadow-[0_0_18px_rgba(59,130,246,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 106C25 92 18 68 24 44C28 29 38 19 48 14" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="26" cy="88" rx="7" ry="3.5" transform="rotate(-35 26 88)" fill="#3B82F6"/>
+                    <ellipse cx="20" cy="70" rx="7.5" ry="3.5" transform="rotate(-15 20 70)" fill="#EF4444"/>
+                    <ellipse cx="22" cy="51" rx="7.5" ry="3.5" transform="rotate(10 22 51)" fill="#3B82F6"/>
+                    <ellipse cx="30" cy="33" rx="7" ry="3.5" transform="rotate(32 30 33)" fill="#EF4444"/>
+                    <ellipse cx="42" cy="20" rx="6.5" ry="3.2" transform="rotate(50 42 20)" fill="#3B82F6"/>
+
+                    <path d="M116 106C135 92 142 68 136 44C132 29 122 19 112 14" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="134" cy="88" rx="7" ry="3.5" transform="rotate(35 134 88)" fill="#3B82F6"/>
+                    <ellipse cx="140" cy="70" rx="7.5" ry="3.5" transform="rotate(15 140 70)" fill="#EF4444"/>
+                    <ellipse cx="138" cy="51" rx="7.5" ry="3.5" transform="rotate(-10 138 51)" fill="#3B82F6"/>
+                    <ellipse cx="130" cy="33" rx="7" ry="3.5" transform="rotate(-32 130 33)" fill="#EF4444"/>
+                    <ellipse cx="118" cy="20" rx="6.5" ry="3.2" transform="rotate(-50 118 20)" fill="#3B82F6"/>
+
+                    <circle cx="80" cy="60" r="44" fill="#0F172A" stroke="#3B82F6" stroke-width="3"/>
+                    <circle cx="80" cy="60" r="38" fill="#060B19" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 2"/>
+                    <path d="M80 34V41M63 42H97M63 42V48M97 42V48M68 52H92M80 52V64M65 65H95M68 73H92M80 65V82M63 82H97" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="46" y="96" width="68" height="14" rx="4" fill="#09090B" stroke="#EF4444" stroke-width="1.5"/>
+                    <rect x="95" y="97.5" width="4" height="11" fill="#EF4444"/>
+                    <rect x="102" y="97.5" width="4" height="11" fill="#EF4444"/>
+                </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal/30 border border-royal-bright/60 text-blue-200 mb-3">
+                <svg class="w-4 h-4 text-crimson-bright shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span class="font-mono text-[11px] sm:text-xs font-bold tracking-widest uppercase">STATUS: ASISTENCIA CONFIRMADA</span>
+            </div>
+
+            <h1 class="font-cinzel font-black tracking-wide leading-tight mb-2 title-gradient-blue" style="font-size: clamp(1.7rem, 5.2vw, 3.4rem);">
+                Ceremonia de Promoción
+            </h1>
+            <p class="font-cinzel font-extrabold title-gradient-red tracking-wider mb-4" style="font-size: clamp(1.15rem, 3.6vw, 2.2rem);">
+                a Cinta Negra 2do Dan
+            </p>
+
+            <div class="flex items-center justify-center gap-3 my-4">
+                <div class="h-[2px] w-14 sm:w-28 bg-gradient-to-r from-transparent via-royal-bright to-crimson"></div>
+                <div class="flex items-center gap-1.5 bg-black px-2.5 py-1 rounded border border-crimson">
+                    <span class="w-1.5 h-3.5 bg-crimson-bright"></span>
+                    <span class="w-1.5 h-3.5 bg-crimson-bright"></span>
+                </div>
+                <div class="h-[2px] w-14 sm:w-28 bg-gradient-to-l from-transparent via-royal-bright to-crimson"></div>
+            </div>
+
+            <p class="font-mono text-[11px] sm:text-xs text-slate-400 tracking-wider uppercase mb-6">
+                Josué David Martínez Aragón · Marroquín's Team Kenpo Karate
+            </p>
+
+            <!-- Tarjeta Invitada Especial -->
+            <div class="max-w-3xl mx-auto glass-panel-crimson rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-royal-bright via-crimson-bright to-royal-bright"></div>
+                
+                <span class="inline-block text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-white bg-crimson px-3.5 py-1 rounded-full mb-2.5">
+                    Invitada Especial de Honor
+                </span>
+                <p class="font-cinzel font-black text-white tracking-wide leading-tight" style="font-size: clamp(1.5rem, 4.5vw, 2.45rem);">
+                    Licda. Mara Marroquín
+                </p>
+                <p class="mt-3 text-sm sm:text-base text-slate-200 font-lora italic leading-relaxed max-w-2xl mx-auto">
+                    ¡Muchas gracias por aceptar acompañarnos el <strong class="text-white not-italic">domingo 13 de diciembre a las 10:30 AM</strong> en <strong class="text-blue-200 not-italic">Granja Los Laureles</strong> (km 31 Carretera Bárcenas-Antigua Guatemala, Santa Lucía Milpas Altas)! Aquí tiene los accesos directos para abrir su ruta GPS o indicarnos cuántas personas le acompañarán:
+                </p>
+
+                <!-- Botones Grandes Waze y Maps con dirección exacta -->
+                <div class="no-print mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                    <a href="https://waze.com/ul?q=Granja%20Los%20Laureles%2C%20Km.%2031%20carretera%20de%20Barcenas%20a%20Milpas%20Altas%2C%20Guatemala&navigate=yes" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between bg-[#33CCFF] hover:bg-[#19bff7] text-slate-950 font-extrabold p-4 sm:p-5 rounded-2xl border-2 border-white/40 shadow-[0_10px_28px_rgba(51,204,255,0.35)] hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow shrink-0">
+                                <svg class="w-8 h-8 text-slate-900" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 3C7.03 3 3 6.58 3 11c0 2.34 1.13 4.44 2.94 5.91-.19.72-.59 1.54-1.26 2.18-.23.22-.09.61.23.63 1.44.1 2.86-.28 3.99-.94.99.28 2.03.42 3.1.42 4.97 0 9-3.58 9-8s-4.03-8-9-8zm-3.25 6.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm6.5 0a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm-6.4 4.35a.75.75 0 011.05-.15c.63.47 1.35.72 2.1.72s1.47-.25 2.1-.72a.75.75 0 11.9 1.2A4.98 4.98 0 0112 15.92a4.98 4.98 0 01-3-.97.75.75 0 01-.15-1.1z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-base sm:text-lg font-black leading-tight">Ir con Waze</span>
+                                <span class="block text-xs font-bold text-slate-900/80">Abrir ruta guiada ahora</span>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Granja+Los+Laureles%2C+Km.+31+carretera+de+Barcenas+a+Milpas+Altas%2C+Guatemala" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between bg-gradient-to-r from-royal to-royal-bright hover:from-royal-bright hover:to-blue-500 text-white font-extrabold p-4 sm:p-5 rounded-2xl border-2 border-blue-300/60 shadow-[0_10px_28px_rgba(37,99,235,0.4)] hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-white text-crimson flex items-center justify-center shadow shrink-0">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-base sm:text-lg font-black leading-tight">Google Maps</span>
+                                <span class="block text-xs font-semibold text-blue-100">Ver mapa e indicaciones</span>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 transform group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Botones secundarios -->
+                <div class="no-print mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-bright text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl border border-red-400/40 shadow transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Indicar Acompañantes
+                    </a>
+                    <a href="#trayectoria" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-blue-200 font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl border border-white/20 transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Ver Evolución Marcial (11 Fotos)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Separador Cinturón Negro 2do Dan -->
+    <div class="martial-belt-bar relative z-10" aria-hidden="true">
+        <div class="belt-knot-strip">
+            <div class="red-dan-stripe"></div>
+            <div class="red-dan-stripe"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. DETALLES OFICIALES, FOTOS DE ENTRADA (.png) Y NAVEGACIÓN GPS
+    ====================================================================== -->
+    <section id="ubicacion" class="relative z-10 py-14 sm:py-22 px-3 sm:px-6 border-b border-royal/30 bg-navy/60">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="text-center mb-8 sm:mb-12">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-400">
+                    // COORDINATES & GPS_ROUTING
+                </span>
+                <h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-white mt-1.5">
+                    Ubicación y Horario Oficial
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-7">
+                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-royal/30 text-blue-300 border border-royal-bright/40 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-crimson-glow">Fecha</p>
+                        <p class="font-cinzel text-lg sm:text-xl font-extrabold text-white mt-0.5">Domingo 13 de Diciembre</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Año 2026</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-crimson/25 text-crimson-glow border border-crimson/40 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-crimson-glow">Hora Oficial</p>
+                        <p class="font-cinzel text-lg sm:text-xl font-extrabold text-white mt-0.5">10:30 AM</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Recepción de invitados especiales</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-royal/30 text-blue-300 border border-royal-bright/40 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-crimson-glow">Lugar del Evento</p>
+                        <p class="font-cinzel text-lg sm:text-xl font-extrabold text-white mt-0.5">Granja Los Laureles</p>
+                        <p class="text-xs sm:text-sm text-blue-200 font-semibold mt-0.5">Km. 31 carretera de Bárcenas a Milpas Altas</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel-crimson rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-crimson text-white flex items-center justify-center shrink-0 shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Promoción Oficial</p>
+                        <p class="font-cinzel text-lg sm:text-xl font-extrabold text-white mt-0.5">Cinta Negra 2do Dan</p>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Marroquín's Team Kenpo Karate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel GPS Waze, Google Maps y Fotos de Referencia de Entrada (.png) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-royal-bright via-crimson-bright to-royal-bright"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-300 block mb-1">
+                            NAVEGACIÓN SATELITAL DIRECTA
+                        </span>
+                        <h3 class="font-cinzel text-xl sm:text-2xl font-extrabold text-white">
+                            ¿Cómo llegar a Granja Los Laureles?
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            <strong class="text-blue-200">Km. 31 carretera de Bárcenas a Milpas Altas.</strong> Toca cualquiera de los botones grandes para iniciar tu ruta:
+                        </p>
+                    </div>
+
+                    <button onclick="copyAddress()" class="no-print w-full md:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-royal text-white border border-blue-400/30 text-xs font-mono font-bold px-4 py-3 rounded-xl transition shrink-0">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Copiar Dirección
+                    </button>
+                </div>
+
+                <!-- BOTONES EXTRA GRANDES DE WAZE Y GOOGLE MAPS -->
+                <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6">
+                    <a href="https://waze.com/ul?q=Granja%20Los%20Laureles%2C%20Km.%2031%20carretera%20de%20Barcenas%20a%20Milpas%20Altas%2C%20Guatemala&navigate=yes" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between bg-[#33CCFF] hover:bg-[#19bff7] text-slate-950 font-extrabold p-5 sm:p-6 rounded-2xl border-2 border-white/50 shadow-[0_12px_30px_rgba(51,204,255,0.35)] hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0">
+                                <svg class="w-9 h-9 text-slate-900" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 3C7.03 3 3 6.58 3 11c0 2.34 1.13 4.44 2.94 5.91-.19.72-.59 1.54-1.26 2.18-.23.22-.09.61.23.63 1.44.1 2.86-.28 3.99-.94.99.28 2.03.42 3.1.42 4.97 0 9-3.58 9-8s-4.03-8-9-8zm-3.25 6.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm6.5 0a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm-6.4 4.35a.75.75 0 011.05-.15c.63.47 1.35.72 2.1.72s1.47-.25 2.1-.72a.75.75 0 11.9 1.2A4.98 4.98 0 0112 15.92a4.98 4.98 0 01-3-.97.75.75 0 01-.15-1.1z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-lg sm:text-xl font-black leading-tight">Abrir en Waze</span>
+                                <span class="block text-xs sm:text-sm font-bold text-slate-900/80 mt-0.5">Navegación guiada en vivo</span>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 transform group-hover:translate-x-1.5 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Granja+Los+Laureles%2C+Km.+31+carretera+de+Barcenas+a+Milpas+Altas%2C+Guatemala" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="group flex items-center justify-between bg-gradient-to-r from-crimson to-crimson-dark hover:from-crimson-bright hover:to-crimson text-white font-extrabold p-5 sm:p-6 rounded-2xl border-2 border-red-300/60 shadow-[0_12px_30px_rgba(220,38,38,0.4)] hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-white text-crimson flex items-center justify-center shadow-md shrink-0">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-lg sm:text-xl font-black leading-tight">Google Maps</span>
+                                <span class="block text-xs sm:text-sm font-semibold text-red-100 mt-0.5">Ver ruta e indicaciones</span>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 transform group-hover:translate-x-1.5 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Referencia Visual Decorativa de la Entrada a Granja Los Laureles (.png) -->
+                <div class="mb-6 bg-gradient-to-br from-royal-deep/50 via-obsidian/80 to-crimson-dark/35 border border-royal-bright/40 rounded-2xl p-4 sm:p-5 shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-crimson-bright"></span>
+                            <span class="font-cinzel text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+                                Referencia Visual · Ingreso a Granja Los Laureles (Km. 31)
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-medium text-blue-200 bg-royal/40 px-2.5 py-0.5 rounded-full border border-blue-400/30">
+                            Toca para ampliar
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div onclick="openEntranceModal('entradalaureles1.png', 'Ingreso Principal · Granja Los Laureles', 'Vista del acceso sobre el km 31 Carretera Bárcenas-Antigua Guatemala, Santa Lucía Milpas Altas.')" 
+                             class="group cursor-pointer relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-royal-bright/45 hover:border-crimson-bright shadow-lg transition-all">
+                            <img src="entradalaureles1.png" alt="Ingreso Granja Los Laureles Vista 1" onerror="this.src='https://placehold.co/800x500/1E3A8A/FFFFFF?text=Ingreso+Granja+Los+Laureles'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                            <span class="absolute bottom-3 left-3.5 right-3.5 text-xs sm:text-sm font-bold text-white flex items-center justify-between">
+                                <span>Acceso sobre Carretera Km. 31</span>
+                                <span class="text-blue-300 text-xs">Ampliar →</span>
+                            </span>
+                        </div>
+
+                        <div onclick="openEntranceModal('entradalaureles2.png', 'Rótulos de Señalización · Los Laureles', 'Detalle de los rótulos amarillos en los muros laterales que indican la entrada a Granja Los Laureles.')" 
+                             class="group cursor-pointer relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-royal-bright/45 hover:border-crimson-bright shadow-lg transition-all">
+                            <img src="entradalaureles2.png" alt="Ingreso Granja Los Laureles Vista 2" onerror="this.src='https://placehold.co/800x500/991B1B/FFFFFF?text=R%C3%B3tulos+Los+Laureles'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                            <span class="absolute bottom-3 left-3.5 right-3.5 text-xs sm:text-sm font-bold text-white flex items-center justify-between">
+                                <span>Rótulos de Ingreso Los Laureles</span>
+                                <span class="text-crimson-glow text-xs">Ampliar →</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Embebido -->
+                <div class="no-print rounded-2xl overflow-hidden border border-royal-bright/40 h-60 sm:h-72 md:h-80 relative">
+                    <iframe 
+                        title="Ubicación Granja Los Laureles Km. 31 carretera de Bárcenas a Milpas Altas"
+                        src="https://maps.google.com/maps?q=Granja%20Los%20Laureles%2C%20Km.%2031%20carretera%20de%20Barcenas%20a%20Milpas%20Altas%2C%20Guatemala&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. LÍNEA DE TIEMPO MARCIAL (11 FOTOS EN ORDEN EXACTO, SIN NOMBRES DE ARCHIVO)
+    ====================================================================== -->
+    <section id="trayectoria" class="relative z-10 py-14 sm:py-22 px-3 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-crimson-glow">
+                    // TIMELINE_EVOLUTION [2016 → 2026]
+                </span>
+                <h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    De la Semilla Municipal al <span class="title-gradient-red">2do Dan</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 font-lora italic mt-2">
+                    Cada etapa de este recorrido nació del apoyo brindado a las Escuelas Municipales de Karate en Amatitlán. Toca cualquier fotografía para abrir el visor interactivo.
+                </p>
+            </div>
+
+            <!-- Filtros interactivos por fase -->
+            <div class="no-print flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-10 reveal">
+                <button onclick="filterGallery('all', this)" class="filter-btn active text-xs font-mono font-bold px-3.5 py-2 rounded-full border border-royal-bright/40 bg-navy-card text-slate-200 transition">
+                    Todas (11)
+                </button>
+                <button onclick="filterGallery('origen', this)" class="filter-btn text-xs font-mono font-bold px-3.5 py-2 rounded-full border border-royal-bright/40 bg-navy-card text-slate-200 hover:border-crimson transition">
+                    01. Escuelas Municipales Amatitlán
+                </button>
+                <button onclick="filterGallery('cintanegra', this)" class="filter-btn text-xs font-mono font-bold px-3.5 py-2 rounded-full border border-royal-bright/40 bg-navy-card text-slate-200 hover:border-crimson transition">
+                    02. Cinta Negra & Medallas
+                </button>
+                <button onclick="filterGallery('nidan', this)" class="filter-btn text-xs font-mono font-bold px-3.5 py-2 rounded-full border border-royal-bright/40 bg-navy-card text-slate-200 hover:border-crimson transition">
+                    03. Rumbo al 2do Dan
+                </button>
+            </div>
+
+            <!-- Grid Responsivo de las 11 Fotografías Marciales -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. COMUNICACIÓN DIRECTA (3040-1805 Y DAVID MARTÍNEZ)
+    ====================================================================== -->
+    <section id="contacto" class="relative z-10 py-14 sm:py-22 px-3 sm:px-6 border-t border-royal/30 bg-navy/50">
+        <div class="max-w-3xl mx-auto reveal">
+            <div class="glass-panel rounded-3xl p-5 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-crimson-bright via-royal-bright to-crimson-bright"></div>
+
+                <div class="text-center mb-8">
+                    <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-crimson-glow">
+                        // RECEPTION_&_GUEST_CONTROL
+                    </span>
+                    <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                        Comunicación Directa
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-300 font-lora mt-2 max-w-xl mx-auto">
+                        Agradeceremos mucho confirmarnos el número total de personas que le acompañarán para reservar sus lugares en recepción:
+                    </p>
+                </div>
+
+                <!-- Línea Oficial de Recepción (3040-1805) -->
+                <div class="bg-gradient-to-r from-royal-deep via-royal to-crimson-dark border border-blue-400/40 rounded-2xl p-5 sm:p-7 mb-5 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white bg-crimson px-3 py-1 rounded-full mb-2">
+                                Línea Oficial de Recepción
+                            </span>
+                            <p class="font-cinzel text-lg sm:text-xl font-extrabold text-white">
+                                Marroquín's Team Kenpo Karate
+                            </p>
+                            <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+                                Coordinación de invitados especiales y acompañantes
+                            </p>
+                            <a href="tel:+50230401805" class="inline-block font-mono text-2xl sm:text-3xl font-extrabold text-white hover:text-blue-200 mt-2">
+                                3040-1805
+                            </a>
+                        </div>
+
+                        <div class="no-print flex flex-col gap-2.5 w-full sm:w-auto shrink-0">
+                            <a href="https://wa.me/50230401805?text=Buen%20d%C3%ADa%2C%20de%20parte%20de%20la%20Licda.%20Mara%20Marroqu%C3%ADn.%20Nos%20comunicamos%20respecto%20a%20la%20Ceremonia%20de%20Promoci%C3%B3n%20a%20Cinta%20Negra%202do%20Dan%20de%20David%20Mart%C3%ADnez%20(domingo%2013%20de%20diciembre%2C%2010%3A30%20AM)." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-bright text-white font-extrabold text-xs sm:text-sm py-3 px-5 rounded-xl border border-white/25 transition shadow">
+                                WhatsApp 3040-1805
+                            </a>
+                            <a href="tel:+50230401805" class="w-full inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs py-2.5 px-5 rounded-xl transition">
+                                Llamar al 3040-1805
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacto Directo David Martínez -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-navy/90 border border-royal-bright/30 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400 block mb-1">Contacto Directo · David Martínez</span>
+                            <a href="tel:+50242548473" class="font-mono text-2xl font-extrabold text-white hover:text-crimson-glow transition">
+                                4254-8473
+                            </a>
+                        </div>
+                        <div class="no-print mt-4 flex gap-2">
+                            <a href="https://wa.me/50242548473?text=Hola%20David%2C%20de%20parte%20de%20la%20Licda.%20Mara%20Marroqu%C3%ADn.%20Nos%20comunicamos%20por%20la%20Ceremonia%20de%20Cinta%20Negra%202do%20Dan." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="flex-1 inline-flex items-center justify-center gap-2 bg-royal hover:bg-royal-bright text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition shadow">
+                                WhatsApp David
+                            </a>
+                            <a href="tel:+50242548473" title="Llamar a David" class="inline-flex items-center justify-center bg-crimson hover:bg-crimson-bright text-white p-2.5 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-navy/90 border border-crimson/30 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-crimson-glow block mb-1">Correo Electrónico</span>
+                            <a href="mailto:dm452002@gmail.com" class="font-mono text-sm sm:text-base font-bold text-white hover:text-blue-300 transition break-all">
+                                dm452002@gmail.com
+                            </a>
+                        </div>
+                        <div class="no-print mt-4 flex gap-2">
+                            <a href="mailto:dm452002@gmail.com?subject=Coordinaci%C3%B3n%20Ceremonia%202do%20Dan%20-%20Licda.%20Mara%20Marroqu%C3%ADn&body=Estimado%20David%2C%20de%20parte%20de%20la%20Licda.%20Mara%20Marroqu%C3%ADn%2C%20nos%20comunicamos%20para%20coordinar%20nuestra%20asistencia%20el%20domingo%2013%20de%20diciembre%20a%20las%2010%3A30%20AM." 
+                               class="flex-1 inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-bright text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition shadow-sm">
+                                Enviar Correo
+                            </a>
+                            <button onclick="copyEmail()" title="Copiar correo electrónico" class="inline-flex items-center justify-center bg-white/10 hover:bg-royal text-white border border-white/20 p-2.5 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Rápido de Acompañantes -->
+                <div class="no-print border-t border-slate-700/70 pt-7">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-blue-300 mb-4 text-center">
+                        Indicar Número de Personas que Asistirán
+                    </p>
+                    <form id="rsvpForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guestName" class="block text-xs font-bold text-slate-300 mb-1.5">Nombre de quien escribe</label>
+                                <input type="text" id="guestName" value="Licda. Mara Marroquín" 
+                                       class="w-full bg-obsidian border border-royal-bright/40 focus:border-crimson-bright rounded-xl px-4 py-2.5 text-sm text-white font-semibold outline-none transition">
+                            </div>
+                            <div>
+                                <label for="companionsCount" class="block text-xs font-bold text-slate-300 mb-1.5">Total de personas que asistirán</label>
+                                <select id="companionsCount" 
+                                        class="w-full bg-obsidian border border-royal-bright/40 focus:border-crimson-bright rounded-xl px-4 py-2.5 text-sm text-white font-semibold outline-none transition">
+                                    <option value="Asistiré solo yo (1 persona)">Solo yo (1 persona)</option>
+                                    <option value="Asistiremos 2 personas en total" selected>2 personas en total</option>
+                                    <option value="Asistiremos 3 personas en total">3 personas en total</option>
+                                    <option value="Asistiremos 4 personas en total">4 personas en total</option>
+                                    <option value="Asistiremos 5 o más personas">5 o más personas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="customNote" class="block text-xs font-bold text-slate-300 mb-1.5">Mensaje adicional (opcional)</label>
+                            <textarea id="customNote" rows="2" placeholder="Escribe un saludo o indicación para recepción..." 
+                                      class="w-full bg-obsidian border border-royal-bright/40 focus:border-crimson-bright rounded-xl px-4 py-2.5 text-sm text-white outline-none transition"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <button type="button" onclick="sendCustomWhatsApp('50230401805')" 
+                                    class="w-full bg-crimson hover:bg-crimson-bright text-white font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition shadow-md">
+                                Enviar a Recepción (3040-1805)
+                            </button>
+                            <button type="button" onclick="sendCustomWhatsApp('50242548473')" 
+                                    class="w-full bg-royal hover:bg-royal-bright text-white font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition shadow-md">
+                                Enviar a David (4254-8473)
+                            </button>
+                            <button type="button" onclick="sendCustomEmail()" 
+                                    class="w-full bg-white/10 hover:bg-white/20 text-blue-200 border border-blue-400/30 font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition">
+                                Enviar por Correo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer class="relative z-10 py-9 px-4 text-center bg-gradient-to-r from-royal-deep via-obsidian to-crimson-dark border-t-2 border-crimson">
+        <p class="font-cinzel text-xs sm:text-base font-extrabold tracking-[0.16em] text-white">
+            MARROQUIN'S TEAM KENPO KARATE · JOSUÉ DAVID MARTÍNEZ ARAGÓN
+        </p>
+        <p class="font-mono text-[11px] sm:text-xs text-blue-200 mt-1.5">
+            Ceremonia de Promoción a Cinta Negra 2do Dan · Domingo 13 de Diciembre de 2026 · 10:30 AM
+        </p>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL VISOR INTERACTIVO DE FOTOGRAFÍAS (SIN NOMBRES DE ARCHIVO)
+    ====================================================================== -->
+    <div id="lightboxModal" class="no-print fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full glass-panel rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700/80 bg-navy">
+                <span id="lightboxCounter" class="font-mono text-xs font-bold text-blue-300">Etapa 01 / 11</span>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-crimson hover:bg-crimson-bright text-white font-bold flex items-center justify-center transition" aria-label="Cerrar">
+                    ✕
+                </button>
+            </div>
+            <div class="bg-black flex items-center justify-center relative min-h-[45vh] max-h-[68vh]">
+                <button id="lightboxPrevBtn" onclick="navigateLightbox(-1)" class="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-royal/80 hover:bg-crimson text-white font-bold flex items-center justify-center transition shadow-lg" aria-label="Anterior">
+                    ‹
+                </button>
+                <img id="lightboxImg" src="" alt="Vista ampliada" class="max-h-[68vh] w-auto object-contain">
+                <button id="lightboxNextBtn" onclick="navigateLightbox(1)" class="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-royal/80 hover:bg-crimson text-white font-bold flex items-center justify-center transition shadow-lg" aria-label="Siguiente">
+                    ›
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 bg-navy-card border-t border-slate-700/80">
+                <span id="lightboxBadge" class="font-mono text-[11px] font-bold uppercase tracking-widest text-crimson-glow"></span>
+                <h4 id="lightboxTitle" class="font-cinzel text-lg sm:text-xl font-extrabold text-white mt-0.5"></h4>
+                <p id="lightboxDesc" class="font-lora text-sm text-slate-300 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-royal-deep text-white border border-crimson-bright px-4 py-3 rounded-xl shadow-2xl flex items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm font-mono">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson-bright shrink-0"></span>
+        <span id="toastMessage">Acción completada</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: 11 FOTOS DE TRAYECTORIA (SIN ENTRADA Y SIN NOMBRES DE ARCHIVO)
+    ====================================================================== -->
+    <script>
+        const timelinePhotos = [
+            {
+                src: 'foto5.jpg',
+                fallback: 'https://placehold.co/800x600/1E3A8A/FFFFFF?text=Promoci%C3%B3n+Amatitl%C3%A1n',
+                step: '01',
+                category: 'origen',
+                tag: '14 Dic 2019 · Última Promoción en Amatitlán',
+                title: 'Última Promoción en las Escuelas Municipales',
+                desc: 'Fotografía de la última ceremonia de promoción realizada en Amatitlán dentro del programa municipal de Karate (14 de diciembre de 2019).'
+            },
+            {
+                src: 'foto1.jpg',
+                fallback: 'https://placehold.co/800x600/1E3A8A/FFFFFF?text=Primera+Promoci%C3%B3n',
+                step: '02',
+                category: 'origen',
+                tag: 'Primera Promoción · Cambio de Cinta',
+                title: 'Primera Promoción de Cambio de Cinta',
+                desc: 'El primer examen oficial y cambio de cinta en las Escuelas Municipales de Karate de Amatitlán, marcando el primer paso de ascenso.'
+            },
+            {
+                src: 'foto2.jpg',
+                fallback: 'https://placehold.co/800x600/1E3A8A/FFFFFF?text=Orgullo+Deportivo',
+                step: '03',
+                category: 'origen',
+                tag: 'Municipalidad de Amatitlán',
+                title: 'Orgullo Deportivo Municipal',
+                desc: 'Demostración técnica y flexibilidad frente al estandarte deportivo municipal que abrió puertas a nuestra juventud.'
+            },
+            {
+                src: 'foto3.jpg',
+                fallback: 'https://placehold.co/800x600/1E3A8A/FFFFFF?text=Constancia+Marcial',
+                step: '04',
+                category: 'origen',
+                tag: 'Constancia & Grado',
+                title: 'Avanzando Paso a Paso',
+                desc: 'Cada entrenamiento y cada evaluación consolidaban el carácter, el respeto y la perseverancia dentro del Karate.'
+            },
+            {
+                src: 'foto4.jpg',
+                fallback: 'https://placehold.co/800x600/1E3A8A/FFFFFF?text=Generaci%C3%B3n+Amatitlaneca',
+                step: '05',
+                category: 'origen',
+                tag: 'Generación Amatitlaneca',
+                title: 'Semillero de Juventud y Deporte',
+                desc: 'Toda una generación reunida gracias a la visión de crear espacios deportivos formativos en Amatitlán.'
+            },
+            {
+                src: 'foto6.jpg',
+                fallback: 'https://placehold.co/800x600/991B1B/FFFFFF?text=Cinta+Negra+1er+Dan',
+                step: '06',
+                category: 'cintanegra',
+                tag: 'Primer Grado Dan',
+                title: 'Certificación Oficial Cinta Negra 1er Dan',
+                desc: 'El fruto de años de esfuerzo: recibiendo el diploma oficial de 1er Dan y portando por primera vez la Cinta Negra.'
+            },
+            {
+                src: 'foto7.jpg',
+                fallback: 'https://placehold.co/800x600/991B1B/FFFFFF?text=Kenpo+Karate',
+                step: '07',
+                category: 'cintanegra',
+                tag: 'Kenpo Karate · Competencia',
+                title: 'Disciplina de Cinta Negra',
+                desc: 'Representando con orgullo los valores marciales en torneos y presentaciones oficiales.'
+            },
+            {
+                src: 'foto8.png',
+                fallback: 'https://placehold.co/800x600/991B1B/FFFFFF?text=Medallas+y+Podio',
+                step: '08',
+                category: 'cintanegra',
+                tag: 'Podio & Reconocimiento',
+                title: 'Cosechando Triunfos',
+                desc: 'Cada medalla obtenida refleja el trabajo silencioso y la semilla sembrada años atrás en Amatitlán.'
+            },
+            {
+                src: 'foto9.png',
+                fallback: 'https://placehold.co/800x600/1D4ED8/FFFFFF?text=Equipo+Kenpo+Karate',
+                step: '09',
+                category: 'nidan',
+                tag: 'Formando Nuevas Generaciones',
+                title: 'Sensei & Equipo Marroquín’s Team',
+                desc: 'Compartiendo el conocimiento con nuevos alumnos y transmitiendo los mismos valores de disciplina y superación.'
+            },
+            {
+                src: 'foto10.png',
+                fallback: 'https://placehold.co/800x600/1D4ED8/FFFFFF?text=Rumbo+al+2do+Dan',
+                step: '10',
+                category: 'nidan',
+                tag: 'Hermandad Marcial',
+                title: 'Preparación Rumbo al 2do Dan',
+                desc: 'Entrenamiento técnico de alto nivel junto a compañeros cintas negras de Marroquín’s Team Kenpo Karate.'
+            },
+            {
+                src: 'foto11.png',
+                fallback: 'https://placehold.co/800x600/DC2626/FFFFFF?text=Listo+para+2do+Dan',
+                step: '11',
+                category: 'nidan',
+                tag: 'Meta Actual · 13 Dic 2026',
+                title: 'Listo para Cinta Negra 2do Dan',
+                desc: 'El resultado de toda una trayectoria: medallas, experiencia y el honor de ascender al 2do Dan.'
+            }
+        ];
+
+        let currentPhotoIndex = 0;
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            timelinePhotos.forEach((item, index) => {
+                if (filter !== 'all' && item.category !== filter) return;
+
+                const card = document.createElement('article');
+                card.className = 'glass-panel rounded-2xl overflow-hidden group cursor-pointer hover:border-crimson-bright transition-all duration-300 shadow-lg flex flex-col';
+                card.onclick = () => openLightbox(index);
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden bg-obsidian">
+                        <img src="${item.src}" 
+                             alt="${item.title}" 
+                             onerror="this.src='${item.fallback}'"
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 font-mono text-[11px] font-bold bg-obsidian/85 text-white border border-royal-bright/50 px-2.5 py-1 rounded-lg">
+                            #${item.step}
+                        </span>
+                        <span class="absolute bottom-3 left-3 right-3 font-mono text-[11px] font-bold text-crimson-glow uppercase tracking-wider">
+                            ${item.tag}
+                        </span>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-base sm:text-lg font-extrabold text-white group-hover:text-blue-300 transition">
+                                ${item.title}
+                            </h3>
+                            <p class="font-lora text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-700/60 flex items-center justify-end font-mono text-[11px] text-blue-400">
+                            <span class="group-hover:translate-x-1 transition-transform">Ver fotografía →</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGallery(category);
+        }
+
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            document.getElementById('lightboxPrevBtn').classList.remove('hidden');
+            document.getElementById('lightboxNextBtn').classList.remove('hidden');
+            updateLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openEntranceModal(src, title, desc) {
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            document.getElementById('lightboxPrevBtn').classList.add('hidden');
+            document.getElementById('lightboxNextBtn').classList.add('hidden');
+            document.getElementById('lightboxCounter').textContent = 'Referencia Visual · Granja Los Laureles';
+            document.getElementById('lightboxBadge').textContent = 'Km. 31 carretera de Bárcenas a Milpas Altas';
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxDesc').textContent = desc;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightboxContent() {
+            const item = timelinePhotos[currentPhotoIndex];
+            const img = document.getElementById('lightboxImg');
+            img.src = item.src;
+            img.onerror = () => { img.src = item.fallback; };
+            document.getElementById('lightboxCounter').textContent = `Etapa ${item.step} de ${timelinePhotos.length}`;
+            document.getElementById('lightboxBadge').textContent = item.tag;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxDesc').textContent = item.desc;
+        }
+
+        function navigateLightbox(step) {
+            currentPhotoIndex = (currentPhotoIndex + step + timelinePhotos.length) % timelinePhotos.length;
+            updateLightboxContent();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightboxModal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (!document.getElementById('lightboxPrevBtn').classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            }
+        });
+
+        function initNetworkCanvas() {
+            const canvas = document.getElementById('networkCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(36, Math.floor((width * height) / 32000));
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    color: i % 3 === 0 ? '#EF4444' : '#3B82F6'
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.18 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery('all');
+            initNetworkCanvas();
+
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function copyEmail() {
+            const email = 'dm452002@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try { document.execCommand('copy'); showToast('Correo copiado: dm452002@gmail.com'); }
+            catch (err) { showToast('Correo: dm452002@gmail.com'); }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyAddress() {
+            const addr = 'Granja Los Laureles, Km. 31 carretera de Bárcenas a Milpas Altas';
+            const tempInput = document.createElement('input');
+            tempInput.value = addr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try { document.execCommand('copy'); showToast('Dirección exacta copiada para GPS'); }
+            catch (err) { showToast(addr); }
+            document.body.removeChild(tempInput);
+        }
+
+        function sendCustomWhatsApp(phone) {
+            const name = document.getElementById('guestName').value.trim() || 'Licda. Mara Marroquín';
+            const companions = document.getElementById('companionsCount').value;
+            const note = document.getElementById('customNote').value.trim();
+
+            let message = `Buen día, le saluda *${name}*. Respecto a la Ceremonia de Promoción a Cinta Negra 2do Dan de David Martínez (domingo 13 de diciembre a las 10:30 AM en Granja Los Laureles): *${companions}*.`;
+            if (note) message += ` Nota: ${note}`;
+
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendCustomEmail() {
+            const name = document.getElementById('guestName').value.trim() || 'Licda. Mara Marroquín';
+            const companions = document.getElementById('companionsCount').value;
+            const note = document.getElementById('customNote').value.trim();
+
+            const subject = `Coordinación Asistencia Ceremonia 2do Dan - ${name}`;
+            let body = `Estimado Josué David Martínez,
+
+De parte de ${name}, confirmamos los detalles para la Ceremonia de Promoción a Cinta Negra 2do Dan el domingo 13 de diciembre a las 10:30 AM en Granja Los Laureles:
+
+Participación: ${companions}.
+`;
+            if (note) body += `
+Mensaje adicional:
+${note}
+`;
+            body += `
+Saludos cordiales.`;
+
+            window.location.href = `mailto:dm452002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>
